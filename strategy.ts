@@ -14,7 +14,7 @@ import type { Batch, BotState, OrderInput, Pubkey } from './vendor/makefun-bot.t
 const SOL = 1_000_000_000;
 const WINDOW = 45;              // slots of tape kept per curve
 const MIN_AGE = 25;             // slots since creation before entry
-const MIN_NET_SOL = 1.1;        // net inflow over the window
+const MIN_NET_SOL = 1.0;   // tuned: 1.1 starved entries on the dev tape        // net inflow over the window
 const MIN_BUYS = 4;
 const MIN_BUYERS = 4;
 const MIN_UP = 0.04;            // price rise over the window
@@ -25,7 +25,7 @@ const FIRST_SOL = 0.12;
 const ADD_SOL = 0.12;
 const MAX_STAKE = 0.55;
 const MAX_MAIN = 6;
-const STOP = -0.28;
+const STOP = -0.26;        // tighter: curve dumps rarely recover
 const TRAIL_ARM = 0.45;
 const TRAIL = 0.32;
 const MAX_HOLD = 1100;          // slots
